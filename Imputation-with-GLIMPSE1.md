@@ -155,3 +155,38 @@ OUL=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.log
 /static_bins/GLIMPSE_ligate_static --input $LST --output $OUT --log $OUL
 bcftools index -f $OUT
 ```
+## Step 5: GLIMPSE_concordance
+
+Write script to generate list with input data for GLIMPSE_concordance (make_concordanceList.sh):
+
+```bash
+#!/bin/bash
+#Sample ID
+SPL=$1
+
+COV=$2
+CHR=20
+DIR=concordance/lists
+
+mkdir -p ${DIR}
+
+LST=${DIR}/concordance.${SPL}.cov${COV}.lst
+
+REF=ALL.chr${CHR}.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.snpsOnly.noSingletons.vcf.gz
+VAL=validation/chr${CHR}/${SPL}.trimmed.Q20.q30.1000G.mask.noRepeats.DP.qual.calls.bcf
+IMP=GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.vcf.gz
+
+echo "$CHR $REF $VAL $IMP" > $LST
+```
+Assess imputation accuracy:
+
+```bash
+#!/bin/bash
+
+LST=concordance/concordance.${SPL}.cov${COV}.lst
+#PATH + FILE PREFIX
+OUT=${SPL}.cov${COV}x
+
+mkdir -p $PDIR
+static_bins/GLIMPSE_concordance_static --input $LST --minDP 8 --output $OUT --minPROB 0.9999 --bins 0.000 0.001 0.010 0.020 0.050 0.100 0.200 0.300 0.400 0.500 --af-tag AF
+```
