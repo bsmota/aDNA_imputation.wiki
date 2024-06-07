@@ -110,3 +110,24 @@ chunkNumber CHR CHR:(startpos-buffer)-(endpos+buffer) CHR:startpos-endpos chunks
 15	20	20:56189454-60076089	20:56389460-59876038	3486579	60718
 16	20	20:59676006-62965354	20:59876042-62965354	3089313	60716
 ```
+## Step3: imputation
+
+```bash
+SPL=$1
+COV=$2
+CHR=20
+VCF=${PDIR1}/calls/cov${COV}/chr${CHR}/${SPL}.calls.vcf.gz
+REF=${PATH}/ALL.chr${CHR}.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.snpsOnly.noSingletons.vcf.gz
+MAP=${PATH}/GMAP_shapeit4/chr${CHR}.b37.gmap.gz
+
+while IFS="" read -r LINE || [ -n "$LINE" ];do
+
+	printf -v ID "%02d" $(echo $LINE | cut -d" " -f1)
+	IRG=$(echo $LINE | cut -d" " -f3)
+	ORG=$(echo $LINE | cut -d" " -f4)
+	OUT=GLIMPSE_imputed/${SPL}.chr${COV}.${COV}x.${ID}.bcf
+	bin/GLIMPSE_phase --input ${VCF} --reference ${REF} --map ${MAP} --input-region ${IRG} --output-region ${ORG} --output ${OUT}
+	bcftools index -f ${OUT}
+	
+done < chunks.chr${CHR}.txt
+```
