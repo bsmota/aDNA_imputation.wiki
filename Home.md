@@ -55,7 +55,7 @@ make cloneLib; make
 make install INSTALLDIR=pathToInstall
 ```
 
-## Step 1: prepare reference panel for imputation
+## Part 1: prepare reference panel for imputation
 
 ### Step 1.1: remove singletons and restrict to bi-allelic SNPs
 
@@ -101,7 +101,7 @@ zgrep -v '#' ${PATH}/ALL.chr20.phase3_shapeit2_mvncall_integrated_v5b.20130502.g
 zcat ${PATH}/ALL.chr20.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.snpsOnly.noSingletons.tsv.gz | wc -l
 ```
 
-## Step 2: downsample ancient genomes
+## Part 2: downsample ancient genomes
 
 To assess imputation accuracy, at this step we will downsample high-coverage ancient genomes to three different coverages—0.1x, 0.5x and 1x—and we will use the high-coverage genotypes as ground truth. For that, we need to i) estimate depth of coverage at the imputation reference panel sites and ii) calculate the downsampling fraction *fr* and iii) dowsample using *samtools -s seed.fr. Step i) entails genotype calling at the reference panel sites using the files we produced before (step 1.2) and extract the INFO/DP field for the ancient genome calls to a file. 
 
@@ -124,6 +124,7 @@ $$
 Write a bash script step2_downsample.sh:
 
 ```bash
+#!/bin/bash
 #Sample ID
 SPL=$1
 #BAM
