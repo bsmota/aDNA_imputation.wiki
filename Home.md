@@ -2,6 +2,31 @@
 
 You can find in this tutorial the necessary steps to assess imputation accuracy for ancient human genomes. In what follows, we will use the genome build37 and we will restrict the analysis to chromosome 20. The code below can be applied to different genome builds and can be easily adapted to include all autosomes. This tutorial describes how to perform imputation using either GLIMPSE1 or GLIMPSE2. 
 
+## References
+### 1. GLIMPSE1 
+Rubinacci et al. Efficient phasing and imputation of low-coverage sequencing data using large reference panels. *Nat Genet* **53**, 120–126 (2021). 
+https://doi.org/10.1038/s41588-020-00756-0
+
+https://odelaneau.github.io/GLIMPSE/glimpse1/tutorial_b38.html#run_preliminaries
+
+### 2. GLIMPSE2
+Rubinacci et al. Imputation of low-coverage sequencing data from 150,119 UK Biobank genomes. *Nat Genet* **55**, 1088–1090 (2023). 
+https://doi.org/10.1038/s41588-023-01438-3
+
+https://odelaneau.github.io/GLIMPSE/docs/tutorials/getting_started/
+
+### 3. Imputation of ancient human genomes 
+Sousa da Mota et al. Imputation of ancient human genomes. *Nat Commun* **14**, 3660 (2023). 
+https://doi.org/10.1038/s41467-023-39202-0
+
+https://github.com/bsmota/aDNA_imputation
+
+### 4. Assessing the impact of post-mortem damage and contamination on imputation performance in ancient DNA
+Garrido Marques et al. Assessing the impact of post-mortem damage and contamination on imputation performance in ancient DNA. *Sci Rep* **14**, 6227 (2024). 
+https://doi.org/10.1038/s41598-024-56584-3
+
+https://github.com/TozeMarques/PMD_Contamination_Impact_on_aDNA_Imputation
+
 ## Required software
 * samtools
 * bcftools
