@@ -1,4 +1,4 @@
-# Imputation of ancient human genomes tutorial
+
 
 You can find in this tutorial the necessary steps to assess imputation accuracy for ancient human genomes. In what follows, we will use the genome build37 and we will restrict the analysis to chromosome 20. The code below can be applied to different genome builds and can be easily adapted to include all autosomes. This tutorial describes how to perform imputation using either GLIMPSE1 or GLIMPSE2. 
 
