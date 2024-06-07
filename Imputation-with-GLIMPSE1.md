@@ -84,7 +84,7 @@ We will use GLIMPSE_chunk the split the genome into chunks with a minimum size o
 
 ```bash
 CHR=20 
-GLIMPSE_chunk_static --input ${PATH}/ALL.chr${CHR}.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.snpsOnly.noSingletons.vcf.gz --region ${CHR} --window-size 2000000 --buffer-size 200000 --output chunks.chr20.txt
+static_bins/GLIMPSE_chunk_static --input ${PATH}/ALL.chr${CHR}.phase3_shapeit2_mvncall_integrated_v5b.20130502.sites.snpsOnly.noSingletons.vcf.gz --region ${CHR} --window-size 2000000 --buffer-size 200000 --output chunks.chr20.txt
 ```
 
 This command outputs a file with information for the chunks (17 chunks) in chromosome 20 in 6 columns:
@@ -126,7 +126,7 @@ while IFS="" read -r LINE || [ -n "$LINE" ];do
 	IRG=$(echo $LINE | cut -d" " -f3)
 	ORG=$(echo $LINE | cut -d" " -f4)
 	OUT=GLIMPSE_imputed/${SPL}.chr${CHR}.${COV}x.${ID}.bcf
-	bin/GLIMPSE_phase --input ${VCF} --reference ${REF} --map ${MAP} --input-region ${IRG} --output-region ${ORG} --output ${OUT}
+	static_bin/GLIMPSE_phase_static --input ${VCF} --reference ${REF} --map ${MAP} --input-region ${IRG} --output-region ${ORG} --output ${OUT}
 	bcftools index -f ${OUT}
 	
 done < chunks.chr${CHR}.txt
@@ -152,7 +152,7 @@ ls GLIMPSE_imputed/${SPL}.chr${CHR}.${COV}x.*.bcf > $LST
 OUT=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.vcf.gz
 OUL=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.log
 
-/static_bins/GLIMPSE_ligate_static --input $LST --output $OUT --log $OUL
+static_bins/GLIMPSE_ligate_static --input $LST --output $OUT --log $OUL
 bcftools index -f $OUT
 ```
 ## Step 5: GLIMPSE_concordance
