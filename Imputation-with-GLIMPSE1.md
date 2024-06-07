@@ -131,3 +131,27 @@ while IFS="" read -r LINE || [ -n "$LINE" ];do
 	
 done < chunks.chr${CHR}.txt
 ```
+## Step 4: ligate imputed chunks
+
+```bash
+#working directory
+PDIR=PATH
+CHR=20
+# Sample ID
+SPL=$1
+# Coverage
+COV=$2
+
+mkdir -p ${PDIR}/step2_ligate/lists
+mkdir -p ${PDIR}/step2_ligate/ligated
+
+LST=${PDIR}/step2_ligate/lists/chr$CHR.${SPL}.${COV}x.list.txt
+
+ls GLIMPSE_imputed/${SPL}.chr${COV}.${COV}x.*.bcf > $LST
+
+OUT=${PDIR}/step2_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.vcf.gz
+OUL=${PDIR}/step2_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.log
+
+/static_bins/GLIMPSE_ligate_static --input $LST --output $OUT --log $OUL
+bcftools index -f $OUT
+```
