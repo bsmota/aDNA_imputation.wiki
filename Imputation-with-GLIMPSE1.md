@@ -125,7 +125,7 @@ while IFS="" read -r LINE || [ -n "$LINE" ];do
 	printf -v ID "%02d" $(echo $LINE | cut -d" " -f1)
 	IRG=$(echo $LINE | cut -d" " -f3)
 	ORG=$(echo $LINE | cut -d" " -f4)
-	OUT=GLIMPSE_imputed/${SPL}.chr${COV}.${COV}x.${ID}.bcf
+	OUT=GLIMPSE_imputed/${SPL}.chr${CHR}.${COV}x.${ID}.bcf
 	bin/GLIMPSE_phase --input ${VCF} --reference ${REF} --map ${MAP} --input-region ${IRG} --output-region ${ORG} --output ${OUT}
 	bcftools index -f ${OUT}
 	
@@ -147,7 +147,7 @@ mkdir -p ${PDIR}/step2_ligate/ligated
 
 LST=${PDIR}/step2_ligate/lists/chr$CHR.${SPL}.${COV}x.list.txt
 
-ls GLIMPSE_imputed/${SPL}.chr${COV}.${COV}x.*.bcf > $LST
+ls GLIMPSE_imputed/${SPL}.chr${CHR}.${COV}x.*.bcf > $LST
 
 OUT=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.vcf.gz
 OUL=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.log
