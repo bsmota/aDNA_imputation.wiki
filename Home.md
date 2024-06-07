@@ -1,7 +1,31 @@
 # Imputation of ancient human genomes tutorial
 
-## Required files and packages
+You can find in this tutorial the necessary steps to assess imputation accuracy for ancient human genomes. In what follows, we will use the genome build37 and we will restrict the analysis to chromosome 20. The code below can be applied to different genome builds and can be easily adapted to include all autosomes. This tutorial describes how to impute with both GLIMPSE 1 and GLIMPSE 2. 
 
+## Required software
+* samtools
+* bcftools
+* GLIMPSE v1
+* GLIMPSE v2
+
+### bamUtil
+
+We will use this tool to trim the ends of the reads from the bam files. 
+
+How to use bamUtil to trim reads: https://genome.sph.umich.edu/wiki/BamUtil:_trimBam
+
+GitHub page: https://github.com/statgen/bamUtil
+
+**Installation:**
+
+```bash
+git clone https://github.com/statgen/bamUtil.git
+make cloneLib; make
+make install INSTALLDIR=pathToInstall
+```
+
+
+## Required data
 ### Two example high-coverage ancient genomes
 
 **RISE1159 (4726-4830 ypb, Poland):** ancient genome (27.5x) from Schroeder et al., *PNAS* 2019 (https://doi.org/10.1073/pnas.1820210116) and Sousa da Mota et al., *Nat Comm* 2023 (https://doi.org/10.1038/s41467-023-39202-0)
@@ -39,21 +63,6 @@ wget https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr20.phase
 
 Download chromosome 20
 
-## bamUtil
-
-We will use this tool to trim the ends of the reads from the bam files. 
-
-How to use bamUtil to trim reads: https://genome.sph.umich.edu/wiki/BamUtil:_trimBam
-
-GitHub page: https://github.com/statgen/bamUtil
-
-**Installation:**
-
-```bash
-git clone https://github.com/statgen/bamUtil.git
-make cloneLib; make
-make install INSTALLDIR=pathToInstall
-```
 
 ## Part 1: prepare reference panel for imputation
 
