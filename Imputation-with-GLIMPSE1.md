@@ -149,8 +149,8 @@ LST=${PDIR}/step2_ligate/lists/chr$CHR.${SPL}.${COV}x.list.txt
 
 ls GLIMPSE_imputed/${SPL}.chr${COV}.${COV}x.*.bcf > $LST
 
-OUT=${PDIR}/step2_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.vcf.gz
-OUL=${PDIR}/step2_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.log
+OUT=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.vcf.gz
+OUL=${PDIR}/GLIMPSE_ligate/ligated/chr$CHR.${SPL}.${COV}x.ligated.log
 
 /static_bins/GLIMPSE_ligate_static --input $LST --output $OUT --log $OUL
 bcftools index -f $OUT
