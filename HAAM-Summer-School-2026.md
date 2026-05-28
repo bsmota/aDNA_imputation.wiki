@@ -18,8 +18,45 @@ REF=/vol/volume/imputation/1000Genomes
 How many individual samples' genomes are represented in the genotype likelihoods file? How many reference genomes will we use for imputation? How many SNPs will we impute?
 # Step1: Reference panel preparation
 
-## Make list of chunk coordinates
+## Making a list of chunk coordinates & splitting reference panel into chunks
 
-## Chunk the reference panel
+```bash
+#!/bin/bash
+
+###----------Params----------
+CHR=20
+DIR=/vol/volume/imputation
+
+# make a project path where you will save your files
+PDIR=yourPath
+
+### Input files
+REF=${DIR}/1000Genomes/1000GP_nygc_umich_chr${CHR}_snps_only_genotypes.vcf.gz
+MAP=${DIR}/genetic_map/chr${CHR}.b37.gmap.gz
+
+### Output files
+CHUNK=${PDIR}/imputation_chunks/chunks.chr${CHR}.txt
+OUT=${PDIR}/imputation_chunks/kg_imputation
+
+mkdir -p ${PDIR}/imputation_chunks/
+
+# make chunk file
+GLIMPSE2_chunk --input $REF --region ${CHR} --sequential --output ${CHUNK} --map ${MAP}
+
+# split reference panel file into chunks with coordinates generated in previous command
+
+while IFS="" read -r LINE || [ -n "$LINE" ]; do
+    printf -v ID "%02d" $(echo $LINE | cut -d" " -f1)
+    IRG=$(echo $LINE | cut -d" " -f3)
+    ORG=$(echo $LINE | cut -d" " -f4)
+
+    GLIMPSE2_split_reference \
+        --reference ${REF} \
+        --map ${MAP} \
+        --input-region ${IRG} \
+        --output-region ${ORG} \
+        --output ${OUT}
+done < ${CHUNK}
+```
 
 # Step2: Imputation
