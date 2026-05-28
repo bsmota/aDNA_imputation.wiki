@@ -163,3 +163,38 @@ GLIMPSE2_ligate \
     --input ${LST} \
     --output ${PDIR}/ligated/chr20_ligated.bcf
 ```
+
+# Step2: Assessing imputation performance
+To evaluate the quality of the imputed calls, we will compare these with a ground truth. The ground truth results from directly calling genotypes for the high-coverage bam files and filtering. The genotypes were called at the same positions as the 1000 Genomes panel. This is not a perfect ground truth, because no genotype calling is perfect, but calling genotypes for ancient genomes brings extra challenges.
+
+As a first step, we will use GLIMPSE2_concordance to estimate imputation accuracy and errors as follows (step3_concordance.sh):
+
+```bash
+#!/bin/bash
+
+CHR=20
+DIR=/vol/volume/imputation
+# specify your path
+PDIR=yourPath
+VAL=${DIR}/validation/chr${CHR}.merged.q30.Q20.calls.bcf
+REF=${DIR}/1000Genomes/1000GP_nygc_umich_chr${CHR}_snps_only_genotypes.vcf.gz
+IMP=${PDIR}/ligated/chr20_ligated.bcf
+OUTDIR=${PDIR}/concordance
+mkdir -p lists
+mkdir -p ${OUTDIR}
+
+# Step1: Prepare the input file for GLIMPSE2_concordance, which in our case only has one row (one chromosome)
+LST=lists/concordance.chr${CHR}.txt
+echo $CHR $REF $VAL $IMP > $LST
+
+# Step2: Run GLIMPSE2_concordance
+GLIMPSE2_concordance \
+    --input $LST \
+    --min-val-dp 8 \
+    --output ${OUTDIR}/chr${CHR}.1x \
+    --min-val-gl 0.9999 \
+    --bins 0.000 0.001 0.010 0.020 0.050 0.100 0.200 0.300 0.400 0.500
+```
+
+
+
