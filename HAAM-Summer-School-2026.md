@@ -6,7 +6,16 @@ Here, we are going to impute using GLIMPSE2. For GLIMPSE2 imputation, we have th
 1. Reference panel preparation (GLIMPSE2_chunk & GLIMPSE2_split_reference)
 2. Imputation (GLIMPSE2_phase) and ligation (GLIMPSE2_ligate)
 
-# Step0: Familiarizing yourself with the data
+
+
+# Step0: Getting started
+### Activate conda environment
+
+```bash
+conda activate imputation
+```
+
+### Familiarizing yourself with the data
 Open the provided files for this class using bcftools. Throughout this class (and your own research) always open the input and generated output files and inspect their content.
 ```bash
 # Genotype likelihoods path
@@ -16,6 +25,13 @@ GLS=/vol/volume/imputation/gls
 REF=/vol/volume/imputation/1000Genomes
 ```
 How many individual samples' genomes are represented in the genotype likelihoods file? How many reference genomes will we use for imputation? How many SNPs will we impute?
+
+### Making your scripts executable
+To be able to run your scripts on the virtual machine (VM) with the syntax ./script.sh, first run
+
+```bash
+chmod u+x script.sh
+```
 # Step1: Reference panel preparation
 
 ## Making a list of chunk coordinates & splitting reference panel into chunks
@@ -77,7 +93,7 @@ PDIR=yourPath
 DIR=/vol/volume/imputation
 REF=${DIR}/test/imputation_chunks/kg_imputation
 GLS=${DIR}/gls/chr${CHR}.merged.q30.Q20.calls.bcf
-LST=${DIR}/test/imputation_chunks/chunks.chr${CHR}.txt
+LST=${PDIR}/imputation_chunks/chunks.chr${CHR}.txt
 
 mkdir -p ${PDIR}/imputed_${CHR}
 
@@ -120,3 +136,28 @@ NJOBS=4
 time seq 1 "$NLINES" | xargs -P ${NJOBS} -n 1 ./imputation_job.sh
 ```
 
+## Ligate imputed chunks into a single chromosome
+After imputing every single chunk, we ligate the imputed chunks into their corresponding chromosome (in this case, chromosome 20). Make a file called step2_ligate.sh with the following code:
+
+```bash
+#!/bin/bash
+
+CHR=20
+DIR=/vol/volume/imputation
+
+# specify your path
+PDIR=yourPath
+
+# File listing the per-chunk imputed BCF files to ligate.
+LST=list.chr${CHR}.txt
+
+# Write all per-chunk imputed BCF files for this chromosome to the list file.
+ls -lv ${PDIR}/imputed_${CHR}/imputed_${CHR}_*.bcf > $LST
+
+mkdir -p ${PDIR}/ligated/
+
+# Ligate the per-chunk BCF files into one chromosome-level BCF.
+GLIMPSE2_ligate \
+    --input ${LST} \
+    --output ${PDIR}/ligated/chr20_ligated.bcf
+```
