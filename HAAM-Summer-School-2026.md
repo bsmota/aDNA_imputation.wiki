@@ -87,7 +87,7 @@ CHR=$(cat $LST | head -n ${NLINE} | tail -n 1 | awk '{print $2}')
 REGS=$(echo ${IRG} | cut -d":" -f 2 | cut -d"-" -f1)
 REGE=$(echo ${IRG} | cut -d":" -f 2 | cut -d"-" -f2)
 
-OUT=${DIR}/imputed_${CHR}/imputed
+OUT=${PDIR}/imputed_${CHR}/imputed
 
 GLIMPSE2_phase \
     --input-gl ${GLS} \
