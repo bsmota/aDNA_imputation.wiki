@@ -190,7 +190,7 @@ echo $CHR $REF $VAL $IMP > $LST
 # Step2: Run GLIMPSE2_concordance
 GLIMPSE2_concordance \
     --input $LST \
-    --min-val-dp 8 \
+    --min-val-dp 10 \
     --output ${OUTDIR}/chr${CHR}.1x \
     --min-val-gl 0.9999 \
     --bins 0.000 0.001 0.010 0.020 0.050 0.100 0.200 0.300 0.400 0.500
