@@ -7,9 +7,15 @@ Here, we are going to impute using GLIMPSE2. For GLIMPSE2 imputation, we have th
 2. Imputation (GLIMPSE2_phase) and ligation (GLIMPSE2_ligate)
 
 # Step0: Familiarizing yourself with the data
-'''
-This is code
-'''
+Open the provided files for this class using bcftools. Throughout this class (and your own research) always open the input and generated output files and inspect their content.
+```bash
+# Genotype likelihoods path
+GLS=/vol/volume/imputation/gls
+
+# Reference panel path
+REF=/vol/volume/imputation/1000Genomes
+```
+How many individual samples' genomes are represented in the genotype likelihoods file? How many reference genomes will we use for imputation? How many SNPs will we impute?
 # Step1: Reference panel preparation
 
 ## Make list of chunk coordinates
