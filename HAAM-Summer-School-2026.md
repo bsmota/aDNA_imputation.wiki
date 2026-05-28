@@ -36,6 +36,8 @@ chmod u+x script.sh
 
 ## Making a list of chunk coordinates & splitting reference panel into chunks
 
+Copy and paste this code into a new file called step0_chunk.sh
+
 ```bash
 #!/bin/bash
 
