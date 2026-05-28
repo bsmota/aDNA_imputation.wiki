@@ -6,16 +6,6 @@ Here, we are going to impute using GLIMPSE2. For GLIMPSE2 imputation, we have th
 1. Reference panel preparation (GLIMPSE2_chunk & GLIMPSE2_split_reference)
 2. Imputation (GLIMPSE2_phase) and ligation (GLIMPSE2_ligate)
 
-# Step0: It is understandable, but **not the most idiomatic**.
-
-Better options:
-
-* **Getting familiar with the data**
-* **Familiarizing yourself with the data**
-* **Becoming familiar with the data**
-
-For a title or task label, I would use:
-
 # Step0: Familiarizing yourself with the data
 '''
 This is code
