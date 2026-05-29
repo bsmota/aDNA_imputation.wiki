@@ -303,4 +303,15 @@ done < $LST
 
 ```
 
+### End of part I
+
+Use the code in XXX, make the following plots:
+* $r^2$ as a function of minor allele frequency
+* Imputation error rates per sample:
+* * Errors at RR, RA and AA positions
+* * Total error rate
+* * NRD
+* Plot NRD against IQS
+
+What do you observe? How the imputation calls for the different samples differ between themselves?
  
