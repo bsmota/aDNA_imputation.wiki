@@ -179,7 +179,7 @@ GLIMPSE2_ligate \
 # Step2: Assessing imputation performance
 To evaluate the quality of the imputed calls, we will compare these with a ground truth. The ground truth results from directly calling genotypes for the high-coverage bam files and filtering. The genotypes were called at the same positions as the 1000 Genomes panel. This is not a perfect ground truth, because no genotype calling is perfect, but calling genotypes for ancient genomes brings extra challenges.
 
-As a first step, we will use GLIMPSE2_concordance to estimate imputation accuracy and errors as follows (step3_concordance.sh):
+As a first step, we will use **GLIMPSE2_concordance** to estimate imputation accuracy and errors as follows (step3_concordance.sh):
 
 ```bash
 #!/bin/bash
@@ -208,5 +208,30 @@ GLIMPSE2_concordance \
     --bins 0.000 0.001 0.010 0.020 0.050 0.100 0.200 0.300 0.400 0.500
 ```
 
+### GLIMPSE_concordance output files
+When running GLIMPSE_concordance for RISE1159 downsampled to 1x, the following files are output:
+```text
+RISE1159.cov1.0x.error.cal.txt.gz  
+RISE1159.cov1.0x.error.grp.txt.gz  
+RISE1159.cov1.0x.error.spl.txt.gz 
+RISE1159.cov1.0x.rsquare.grp.txt.gz  
+RISE1159.cov1.0x.rsquare.spl.txt.gz
+```
+To inspect how imputation accuracy varies across minor allele frequency (MAF), we must look at the file with the "rsquare.grp.txt.gz" sufix. In the context of this tutorial, imputation accuracy is the Pearson correlation between imputed genotype dosages and high-coverage genotypes, i.e., in the validation dataset. 
+
+In this example we have imputed each genome separately. If we had imputed several at the same time, the imputed output file would contain the different individual genomes, and this file would give us an estimate of the imputation accuracy using the imputed genotypes from several individuals (unless otherwise specified with *--samples*).
+
+This file contains five columns: MAF bin number, number of markers in the bin, midpoint allele frequency, and the last columns are identical and correspond to the Pearson correlation between imputed and validation genotypes ($r^2$).
+```text
+0 167460 0.000568524 0.530184 0.530184
+1 129982 0.00356778 0.857415 0.857415
+2 24415 0.0141895 0.949436 0.949436
+3 22885 0.0317783 0.959146 0.959146
+4 13803 0.0723804 0.972395 0.972395
+5 16017 0.146487 0.979984 0.979984
+6 11495 0.248706 0.98446 0.98446
+7 9668 0.348861 0.98638 0.98638
+8 9234 0.450091 0.987031 0.987031
+```
 
 
