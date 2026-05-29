@@ -26,6 +26,18 @@ REF=/vol/volume/imputation/1000Genomes
 ```
 How many individual samples' genomes are represented in the genotype likelihoods file? How many reference genomes will we use for imputation? How many SNPs will we impute?
 
+```bash
+# To open a bcf/vcf file and inspect its content
+bcftools view file.bcf | less -S
+
+# To list the samples included in the file
+bcftools query -l file.bcf 
+
+# To count the number of samples
+bcftools query -l file.bcf | wc -l
+
+```
+
 ### Making your scripts executable
 To be able to run your scripts on the virtual machine (VM) with the syntax ./script.sh, first run
 
