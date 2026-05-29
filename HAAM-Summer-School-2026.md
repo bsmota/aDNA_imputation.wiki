@@ -298,7 +298,7 @@ bcftools query -l $INP > $LST
 
 while read L; do
     SPL=$(echo $L | awk '{print $1}')
-    estimateIQS.sh $SPL
+    ./estimateIQS.sh $SPL
 done < $LST
 
 ```
