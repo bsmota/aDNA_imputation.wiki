@@ -232,4 +232,23 @@ This file provides us with an estimate of the imputation accuracy using the impu
 8 9234 0.450091 0.987031 0.987031
 ```
 
+Other useful metrics are imputation error rates across different sites. For that, we can examine the files ending in "error.spl.txt.gz". For example:
+```text
+#Genotype concordance by sample (SNPs)
+#GCsS id sample RR_hom_matches RA_het_matches AA_hom_matches RR_hom_mismatches RA_het_mismatches AA_hom_mismatches RR_hom_mismatches_rate_percent RA_het_mismatches_rate_percent AA_hom_mimatches non_reference_discordanc_rate_percent best_gt_rsquared imputed_ds_rsquared
+GCsS 0 RISE1159 381195 18873 4384 174 292 41 0.046 1.524 0.927 2.133 0.985357 0.987111
+#Genotype concordance by sample (indels)
+#GCsI id sample RR_hom_matches RA_het_matches AA_hom_matches RR_hom_mismatches RA_het_mismatches AA_hom_mismatches RR_hom_mismatches_rate_percent RA_het_mismatches_rate_percent AA_hom_mimatches non_reference_discordanc_rate_percent best_gt_rsquared imputed_ds_rsquared
+GCsI 0 RISE1159 0 0 0 0 0 0 0.000 0.000 0.000 0.000 0.000000 0.000000
+#Genotype concordance by sample (Variants: SNPs + indels)
+#GCsV id sample RR_hom_matches RA_het_matches AA_hom_matches RR_hom_mismatches RA_het_mismatches AA_hom_mismatches RR_hom_mismatches_rate_percent RA_het_mismatches_rate_percent AA_hom_mimatches non_reference_discordanc_rate_percent best_gt_rsquared imputed_ds_rsquared
+GCsV 0 RISE1159 381195 18873 4384 174 292 41 0.046 1.524 0.927 2.133 0.985357 0.987111
+```
+From this file, we can see that the error rate at homozygous reference allele sites (RR) is equal to 0.046%, much lower than the error rate at heterozygous sites (RA), 1.524%, as expected. A common metric to use in this context is non-reference discordance (NRD) rate. NRD takes into account imputation errors at all sites, but it removes the contribution in the denominator from the correctly imputed RR sites, which are the majority. NRD is computed as follows:
+
+$$
+NRD=\frac{e_{AA}+e_{RA}+e_{AA}}{m_{AA}+m_{RA}+e_{AA}+e_{RA}+e_{AA}}
+$$
+
+
 
