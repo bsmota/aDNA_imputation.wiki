@@ -296,9 +296,9 @@ LST=${PDIR}/samples.txt
 
 bcftools query -l $INP > $LST
 
-WHILE read L; do
-> SPL=$(echo $L | awk '{print $1}')
-> ./estimateIQS.sh $SPL
+while read L; do
+    SPL=$(echo $L | awk '{print $1}')
+    estimateIQS.sh $SPL
 done < $LST
 
 ```
