@@ -250,5 +250,21 @@ $$
 NRD=\frac{e_{AA}+e_{RA}+e_{AA}}{m_{AA}+m_{RA}+e_{AA}+e_{RA}+e_{AA}}
 $$
 
+## How can we verify imputation quality without a ground truth dataset?
+
+<img width="1194" alt="Screenshot 2024-12-05 at 8 04 31 PM" src="https://github.com/user-attachments/assets/c4675b9e-7fa9-498a-85dc-d57b0d73ba14">
+Figure 1: First row of a BCF file resulting from imputing a downsampled genome (S_Bergamo-2 from the SGDP dataset).
+
+The format field contains three different fields: `GT:DS:GP`:
+* `GT`: phased genotype
+* `GP`: genotype posteriors for each possible genotype and indicate how confidently a variant was imputed. The GPs sum to 1: GP(0)=1, GP(1)=0, and GP(2)=0
+* `DS`: genotype dosage, which, for a biallelic SNP, varies between 0 and 2. It is calculated as $0\times GP(0)+1\times GP(1)+2\times GP(2)$
+
+We can therefore use genotype posteriors (GP) to evaluate how imputation performed for our genomes and to remove variants that were likely poorly imputed. GPs are not perfectly calibrated to imputation error, but are highly correlated with it. This is clearly shown by the figure below, the mean GP at heterozygous sites for individual samples from different ancestries and with different genome coverages linearly increases with the non-reference concordance (1-NRD).
+![GP1 vs NRD](https://github.com/user-attachments/assets/d37bab9d-09ff-434c-9ccf-b66a3e92c7da)
+
+
+Figure 2: Mean GP at heterozygous sites (GP1) for 42 ancient genomes that were downsampled to 0.5x (triangles) and 1.0x (circles) before imputation. Colours indicate the geographical origin of the different individual samples. The imputation and validation datasets were generated in the context of our publication on imputation of ancient human genomes. 
+
 
 
