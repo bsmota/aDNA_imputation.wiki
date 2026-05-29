@@ -266,5 +266,41 @@ We can therefore use genotype posteriors (GP) to evaluate how imputation perform
 
 Figure 2: Mean GP at heterozygous sites (GP1) for 42 ancient genomes that were downsampled to 0.5x (triangles) and 1.0x (circles) before imputation. Colours indicate the geographical origin of the different individual samples. The imputation and validation datasets were generated in the context of our publication on imputation of ancient human genomes. 
 
+Based on this observation, some studies exclude imputed genomes based on their mean GP. For example, in the study of [Akbari et al.](https://www.nature.com/articles/s41586-026-10358-1), imputed genomes for which the mean GP at heterozygous sites (GP(1)) was below 0.90 were excluded from the analyses. Let's use the code below to estimate IQS (imputation quality score) for each individual sample whose chr20 we imputed today. Adapt the code below and put it into a file called estimateIQS.sh.
 
+```bash
 
+SPL=$1
+PDIR=yourPath
+INP=${PDIR}/ligated/chr20_ligated.bcf
+OUT=${PDIR}/IQS/${SPL}.hets.vcf.gz
+mkdir -p ${PDIR}/IQS
+
+# Generate a vcf file containing imputed heteorozygous calls for a sample $SPL
+bcftools view -s $SPL $INP -Ou | bcftools view  -i 'GT="het"' -Oz -o $OUT
+bcftools index -f $OUT
+
+# Calculate mean GP(1) for sample $SPL at heterozygous sites
+MEAN=$(bcftools query -f '[%GP\n]' $OUT | cut -d',' -f2 | awk 'BEGIN { s = 0; l=0; } { s+=$1; l++; } END { print s/l;}')
+# Count number of hets
+NHETS=$(bcftools view $OUT | grep -v '#' | wc -l)
+
+# Save sample Id, number of hets, and the mean GP(1) at hets in file "meanGP1.imputed.txt"
+echo $SPL $NHETS $MEAN >> meanGP1.imputed.txt
+```
+You can run this script for each individual sample using a loop, for example
+```bash
+PDIR=yourPath
+INP=${PDIR}/ligated/chr20_ligated.bcf
+LST=${PDIR}/samples.txt
+
+bcftools query -l $INP > $LST
+
+WHILE read L; do
+> SPL=$(echo $L | awk '{print $1}')
+> ./estimateIQS.sh $SPL
+done < $LST
+
+```
+
+ 
