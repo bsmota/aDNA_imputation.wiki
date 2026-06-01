@@ -404,7 +404,7 @@ fig, axes = plt.subplots(figsize=(4, 3), constrained_layout=True)
 
 for cov in covs:
     r1 = pd.read_csv(
-        f"{path}/chr20.cov{cov}x.1KG.rsquare.grp.txt.gz",
+        f"{path}/chr20.cov{cov}x.rsquare.grp.txt.gz",
         sep=r"\s+",
         names=["bin", "nSNPs", "freq", "r", "r2"]
     )
@@ -443,7 +443,7 @@ path = "yourPath/concordance/"   # <-- TODO: change to your PDIR/concordance/
 cov  = 1.0                       # <-- TODO: change coverage if needed
 
 error_df = pd.read_csv(
-    f"{path}chr20.cov{cov}x.1KG.error.spl.txt.gz",
+    f"{path}chr20.cov{cov}x.error.spl.txt.gz",
     sep=r"\s+",
     skiprows=15
 )
