@@ -361,9 +361,9 @@ done < $LST
 
 ```
 
-### End of part I
+### Plotting your results
 
-Use the code in XXX, make the following plots:
+Make the following plots:
 
 $r^2$ as a function of minor allele frequency
 
@@ -376,6 +376,9 @@ Imputation error rates per sample:
 Plot NRD against IQS
 
 What do you observe? How the imputation calls for the different samples differ between themselves?
+
+**Example python code to plot r2 vs. MAF**
+
 ```python
 # ── Plot: Aggregate r² vs Minor Allele Frequency ──────────────────────────────
 # Requires: numpy, matplotlib, pandas, cycler
@@ -423,5 +426,62 @@ axes.grid(True, alpha=0.3)
 axes.legend(loc=4, fontsize=10, frameon=True)
 
 plt.savefig(f"{path}/r2_vs_MAF.png", dpi=150, bbox_inches="tight")
+plt.show()
+```
+**Example python code to plot imputation error rates (bar plots)**
+```python
+# ── Plot: Imputation error rates per sample ────────────────────────────────────
+# Reads the error.spl.txt.gz file for a given coverage and plots per-sample
+# bar charts for RR, RA, AA mismatch rates and NRD.
+# Edit `path` and `cov` before running.
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+path = "yourPath/concordance/"   # <-- TODO: change to your PDIR/concordance/
+cov  = 1.0                       # <-- TODO: change coverage if needed
+
+error_df = pd.read_csv(
+    f"{path}chr20.cov{cov}x.1KG.error.spl.txt.gz",
+    sep=r"\s+",
+    skiprows=15
+)
+
+# Column names from GLIMPSE2_concordance output
+# Note: "AA_hom_mimatches" is a typo in GLIMPSE2's header — kept as-is to match the file
+cols = [
+    "RR_hom_mismatches_rate_percent",
+    "RA_het_mismatches_rate_percent",
+    "AA_hom_mimatches",
+    "non_reference_discordanc_rate_percent"
+]
+col_labels = ["RR", "RA", "AA", "NRD"]
+
+samples = error_df["sample_name"].unique()
+
+fig, axes = plt.subplots(
+    1, len(samples),
+    figsize=(2.2 * len(samples), 2.6),
+    constrained_layout=True,
+    sharey=True
+)
+axes = np.atleast_1d(axes)
+
+for ax, sample in zip(axes, samples):
+    values = error_df.loc[error_df["sample_name"] == sample, cols].iloc[0]
+    values.plot(kind="bar", ax=ax, color="0.6", legend=False)
+    ax.set_title(str(sample), fontsize=9)
+    ax.set_xlabel("")
+    ax.set_ylabel("Error rate (%)", fontsize=10)
+    ax.set_xticks(np.arange(len(cols)))
+    ax.set_xticklabels(col_labels, rotation=90, fontsize=9)
+    ax.bar_label(ax.containers[0], fmt="%.2f", padding=2, fontsize=8.5)
+
+ymax = error_df[cols].to_numpy().max()
+for ax in axes:
+    ax.set_ylim(0, ymax * 1.15)
+
+plt.savefig(f"{path}errorRate_cov{cov}x.png", dpi=150, bbox_inches="tight")
 plt.show()
 ```
