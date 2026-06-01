@@ -293,7 +293,9 @@ bcftools query -l $IMP > $SPLS
 while read L; do
     SPL=$(echo $L)
     echo $SPL > lists/${SPL}.txt
+
     OUT2=${OUTDIR}/chr${CHR}.${COV}x.${SPL}
+
     GLIMPSE2_concordance \
     --input $LST \
     --samples lists/${SPL}.txt \
@@ -301,6 +303,7 @@ while read L; do
     --output ${OUT2} \
     --min-val-gl 0.9999 \
     --bins 0.000 0.001 0.010 0.020 0.050 0.100 0.200 0.300 0.400 0.500
+
 done < $SPLS
 ```
 
