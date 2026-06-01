@@ -270,6 +270,41 @@ $$
 NRD=\frac{e_{AA}+e_{RA}+e_{AA}}{m_{AA}+m_{RA}+e_{AA}+e_{RA}+e_{AA}}
 $$
 
+To have imputation accuracy metrics per sample:
+```bash
+#!/bin/bash
+
+CHR=20
+COV=$1
+
+DIR=/vol/volume/imputation
+# specify your path
+PDIR=yourPath
+VAL=${DIR}/validation/chr${CHR}.merged.q30.Q20.calls.bcf
+REF=${DIR}/1000Genomes/1000GP_nygc_umich_chr${CHR}_snps_only_genotypes.vcf.gz
+IMP=${PDIR}/ligated/chr20_cov${COV}_ligated.bcf
+OUTDIR=${PDIR}/concordance
+mkdir -p lists
+mkdir -p ${OUTDIR}
+
+SPLS=lists/samples.txt
+bcftools query -l $IMP > $SPLS
+
+while read L; do
+    SPL=$(echo $L)
+    echo $SPL > lists/${SPL}.txt
+    OUT2=${OUTDIR}/chr${CHR}.${COV}x.${SPL}
+    GLIMPSE2_concordance \
+    --input $LST \
+    --samples lists/${SPL}.txt \
+    --min-val-dp 10 \
+    --output ${OUT2} \
+    --min-val-gl 0.9999 \
+    --bins 0.000 0.001 0.010 0.020 0.050 0.100 0.200 0.300 0.400 0.500
+done < $SPLS
+```
+
+
 ## How can we verify imputation quality without a ground truth dataset?
 
 <img width="1194" alt="Screenshot 2024-12-05 at 8 04 31 PM" src="https://github.com/user-attachments/assets/c4675b9e-7fa9-498a-85dc-d57b0d73ba14">
