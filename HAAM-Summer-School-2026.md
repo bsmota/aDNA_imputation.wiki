@@ -376,4 +376,52 @@ Imputation error rates per sample:
 Plot NRD against IQS
 
 What do you observe? How the imputation calls for the different samples differ between themselves?
- 
+```python
+# ── Plot: Aggregate r² vs Minor Allele Frequency ──────────────────────────────
+# Requires: numpy, matplotlib, pandas, cycler
+# Edit `path` to match your output directory before running.
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+path = "yourPath/concordance"   # <-- TODO: change to your PDIR/concordance
+
+covs     = [0.1, 0.25, 0.5, 1.0]
+freqs    = [0.0001, 0.001, 0.01, 0.05, 0.1, 0.2, 0.5]
+freqsLog = np.log10(np.array(freqs))
+yy       = np.arange(0, 1.1, 0.1)
+
+# Colour palette: one shade of blue per coverage, skipping very light end
+cmap   = plt.get_cmap("Blues")
+vals   = np.linspace(0.3, 1, len(covs))
+colors = {cov: cmap(v) for cov, v in zip(covs, vals)}
+
+fig, axes = plt.subplots(figsize=(4, 3), constrained_layout=True)
+
+for cov in covs:
+    r1 = pd.read_csv(
+        f"{path}/chr20.cov{cov}x.1KG.rsquare.grp.txt.gz",
+        sep=r"\s+",
+        names=["bin", "nSNPs", "freq", "r", "r2"]
+    )
+    axes.plot(
+        np.log10(r1["freq"]), r1["r2"],
+        marker="o", ms=4, label=f"{cov}x",
+        alpha=0.9, mec="white", mew=0.3,
+        color=colors[cov]
+    )
+
+axes.set_xticks(freqsLog)
+axes.set_xticklabels(np.array(freqs) * 100, fontsize=9)
+axes.set_yticks(yy)
+axes.set_yticklabels([str(np.round(y, 1)) for y in yy], fontsize=9)
+axes.set_ylim(0, 1.01)
+axes.set_xlabel("MAF (%)", fontsize=10)
+axes.set_ylabel(r"Aggregate $r^{2}$", fontsize=10)
+axes.grid(True, alpha=0.3)
+axes.legend(loc=4, fontsize=10, frameon=True)
+
+plt.savefig(f"{path}/r2_vs_MAF.png", dpi=150, bbox_inches="tight")
+plt.show()
+```
