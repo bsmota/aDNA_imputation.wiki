@@ -184,7 +184,7 @@ PDIR=yourPath
 LST=list.chr${CHR}.cov${COV}.txt
 
 # Write all per-chunk imputed BCF files for this chromosome to the list file.
-ls -lv ${PDIR}/imputed_${CHR}/imputed_cov${COV}_${CHR}_*.bcf > $LST
+ls -1v ${PDIR}/imputed_${CHR}/imputed_cov${COV}_${CHR}_*.bcf > $LST
 
 mkdir -p ${PDIR}/ligated/
 
@@ -208,7 +208,7 @@ COV=$1
 DIR=/vol/volume/imputation
 # specify your path
 PDIR=yourPath
-VAL=${DIR}/validation/chr${CHR}.merged.q30.Q20.calls.bcf
+VAL=${DIR}/validation/chr${CHR}.merged.q30.Q20.DP.QUAL.calls.bcf
 REF=${DIR}/1000Genomes/1000GP_nygc_umich_chr${CHR}_snps_only_genotypes.vcf.gz
 IMP=${PDIR}/ligated/chr20_cov${COV}_ligated.bcf
 OUTDIR=${PDIR}/concordance
